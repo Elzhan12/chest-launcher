@@ -26,6 +26,7 @@
       <a href="#mobs">Мобы</a>
       <a href="#gallery">Скриншоты</a>
       <a href="#launcher" class="nav__cta">Скачать</a>
+      <button class="nav__account" id="accountBtn">Аккаунт</button>
     </nav>
     <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
   </div>
@@ -149,6 +150,48 @@
 </footer>
 
 <div class="toast" id="toast"></div>
+
+<div class="acc-overlay" id="accOverlay" aria-hidden="true">
+  <div class="acc-modal" role="dialog" aria-modal="true" aria-label="Аккаунт">
+    <button class="acc-close" id="accClose" aria-label="Закрыть">×</button>
+
+    <div class="acc-auth" id="accAuth">
+      <div class="acc-tabs">
+        <button class="acc-tab is-active" data-mode="login">Вход</button>
+        <button class="acc-tab" data-mode="register">Регистрация</button>
+      </div>
+      <form class="acc-form" id="accForm" autocomplete="on">
+        <input class="acc-input" name="username" placeholder="Имя пользователя" required />
+        <input class="acc-input" name="email" type="email" placeholder="Email" class="acc-reg-only" />
+        <input class="acc-input" name="displayName" placeholder="Отображаемое имя" class="acc-reg-only" />
+        <input class="acc-input" name="password" type="password" placeholder="Пароль" required />
+        <input class="acc-input" name="password2" type="password" placeholder="Повторите пароль" class="acc-reg-only" />
+        <div class="acc-error" id="accError"></div>
+        <button class="btn btn--primary acc-submit" type="submit" id="accSubmit">Войти</button>
+      </form>
+      <p class="acc-note mono">Единый аккаунт для сайта и лаунчера Chest.</p>
+    </div>
+
+    <div class="acc-profile" id="accProfile" hidden>
+      <div class="acc-profile__head">
+        <div>
+          <h3 id="accName">—</h3>
+          <p class="mono" id="accMeta"></p>
+        </div>
+        <button class="btn btn--ghost acc-logout" id="accLogout">Выйти</button>
+      </div>
+      <h4 class="acc-h">Друзья <span id="accFriendsCount">(0)</span></h4>
+      <div class="acc-friends" id="accFriends"></div>
+      <h4 class="acc-h">Найти друга</h4>
+      <div class="acc-search">
+        <input class="acc-input" id="accSearchInput" placeholder="Имя пользователя" />
+        <button class="btn btn--primary" id="accSearchBtn">Найти</button>
+      </div>
+      <div class="acc-friends" id="accFound"></div>
+      <div class="acc-error" id="accProfileError"></div>
+    </div>
+  </div>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

@@ -91,3 +91,166 @@ if (!matchMedia('(pointer: coarse)').matches) {
     })
   })
 }
+
+/* ===== account (единый аккаунт Chest) ===== */
+const API = (window.CHEST_API_URL || 'http://localhost:8787').replace(/\/$/, '')
+const TOKEN_KEY = 'chest_token'
+const getToken = () => localStorage.getItem(TOKEN_KEY) || ''
+const setToken = (t) => t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY)
+
+async function apiCall(method, path, body) {
+  const token = getToken()
+  const res = await fetch(API + path, {
+    method,
+    headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}),
+    body: body ? JSON.stringify(body) : undefined
+  })
+  let json = null
+  try { json = await res.json() } catch (_) {}
+  if (!res.ok) throw new Error((json && json.error) || ('HTTP ' + res.status))
+  return json
+}
+
+const accOverlay = $('#accOverlay')
+const accBtn = $('#accountBtn')
+const accClose = $('#accClose')
+const accAuth = $('#accAuth')
+const accProfile = $('#accProfile')
+const accForm = $('#accForm')
+const accError = $('#accError')
+const accSubmit = $('#accSubmit')
+let accMode = 'login'
+let accFriends = []
+
+function openAccount() {
+  accOverlay.classList.add('is-open')
+  accOverlay.setAttribute('aria-hidden', 'false')
+  if (getToken()) loadProfile(); else showAuth()
+}
+function closeAccount() {
+  accOverlay.classList.remove('is-open')
+  accOverlay.setAttribute('aria-hidden', 'true')
+}
+function showAuth() {
+  accAuth.hidden = false
+  accProfile.hidden = true
+  accError.textContent = ''
+}
+function setMode(mode) {
+  accMode = mode
+  accAuth.dataset.mode = mode
+  $$('.acc-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.mode === mode))
+  accSubmit.textContent = mode === 'login' ? 'Войти' : 'Создать аккаунт'
+  accError.textContent = ''
+}
+$$('.acc-tab').forEach((t) => t.addEventListener('click', () => setMode(t.dataset.mode)))
+
+accForm.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  accError.textContent = ''
+  const fd = new FormData(accForm)
+  const payload = { username: fd.get('username'), password: fd.get('password') }
+  if (accMode === 'register') {
+    payload.email = fd.get('email')
+    payload.displayName = fd.get('displayName')
+    payload.password2 = fd.get('password2')
+  }
+  accSubmit.disabled = true
+  try {
+    const r = accMode === 'login'
+      ? await apiCall('POST', '/api/auth/login', payload)
+      : await apiCall('POST', '/api/auth/register', payload)
+    setToken(r.token)
+    accForm.reset()
+    await loadProfile()
+    showToast('Вы вошли ✓')
+  } catch (err) {
+    accError.textContent = err.message
+  } finally {
+    accSubmit.disabled = false
+  }
+})
+
+async function loadProfile() {
+  try {
+    const m = await apiCall('GET', '/api/me')
+    const f = await apiCall('GET', '/api/friends')
+    accFriends = f.friends || []
+    accAuth.hidden = true
+    accProfile.hidden = false
+    $('#accName').textContent = m.user.displayName || m.user.username
+    $('#accMeta').textContent = '@' + m.user.username + ' · email ' + (m.user.emailVerified ? 'подтверждён' : 'не подтверждён')
+    $('#accFriendsCount').textContent = '(' + accFriends.length + ')'
+    renderFriends()
+    renderFound([])
+  } catch (err) {
+    setToken('')
+    showAuth()
+  }
+}
+
+function friendRow(u, action) {
+  const row = document.createElement('div')
+  row.className = 'acc-friend'
+  const name = document.createElement('span')
+  name.textContent = u.displayName || u.username
+  const un = document.createElement('span')
+  un.className = 'muted'
+  un.textContent = '@' + u.username
+  row.appendChild(name)
+  row.appendChild(un)
+  if (action) {
+    const b = document.createElement('button')
+    b.className = 'btn btn--primary'
+    b.textContent = action.label
+    b.addEventListener('click', action.onClick)
+    row.appendChild(b)
+  }
+  return row
+}
+
+function renderFriends() {
+  const box = $('#accFriends')
+  box.innerHTML = ''
+  if (!accFriends.length) {
+    const e = document.createElement('p')
+    e.className = 'acc-empty'
+    e.textContent = 'Пока нет друзей.'
+    box.appendChild(e)
+    return
+  }
+  accFriends.forEach((u) => box.appendChild(friendRow(u, null)))
+}
+
+function renderFound(list) {
+  const box = $('#accFound')
+  box.innerHTML = ''
+  list.forEach((u) => box.appendChild(friendRow(u, {
+    label: 'Добавить',
+    onClick: async () => {
+      try { await apiCall('POST', '/api/friends/request', { userId: u.id }); showToast('Заявка отправлена ✓'); renderFound([]) }
+      catch (err) { $('#accProfileError').textContent = err.message }
+    }
+  })))
+}
+
+$('#accSearchBtn').addEventListener('click', async () => {
+  const q = $('#accSearchInput').value.trim()
+  $('#accProfileError').textContent = ''
+  if (!q) return
+  try { const r = await apiCall('GET', '/api/friends/search?q=' + encodeURIComponent(q)); renderFound(r.users || []) }
+  catch (err) { $('#accProfileError').textContent = err.message }
+})
+
+$('#accLogout').addEventListener('click', async () => {
+  try { await apiCall('POST', '/api/auth/logout') } catch (_) {}
+  setToken('')
+  accFriends = []
+  showAuth()
+  showToast('Вы вышли')
+})
+
+if (accBtn) accBtn.addEventListener('click', openAccount)
+if (accClose) accClose.addEventListener('click', closeAccount)
+if (accOverlay) accOverlay.addEventListener('click', (e) => { if (e.target === accOverlay) closeAccount() })
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAccount() })

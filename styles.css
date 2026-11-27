@@ -215,3 +215,37 @@ body{
 .launcher__body p{color:var(--muted,#9aa);line-height:1.6;max-width:560px}
 .launcher .cta__buttons{margin-top:20px}
 @media (max-width:720px){.section--launcher .launcher{gap:24px}.launcher__logo img{width:150px;height:150px}}
+
+/* ===== account ===== */
+.nav__account{background:transparent;border:2px solid var(--line);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:8px;cursor:pointer;transition:.15s}
+.nav__account:hover{border-color:var(--grass);color:var(--grass-l);transform:translateY(-2px)}
+.acc-overlay{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,10,.72);backdrop-filter:blur(8px)}
+.acc-overlay.is-open{display:flex}
+.acc-modal{position:relative;width:min(100%,420px);max-height:88vh;overflow:auto;background:var(--card);border:2px solid var(--grass-d);border-radius:var(--radius);padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:accIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes accIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.acc-close{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer}
+.acc-close:hover{color:var(--ink)}
+.acc-tabs{display:flex;gap:8px;margin-bottom:18px}
+.acc-tab{flex:1;background:transparent;border:2px solid var(--line);color:var(--muted);font-family:var(--mono);font-weight:700;padding:9px;border-radius:8px;cursor:pointer;transition:.15s}
+.acc-tab.is-active{background:var(--grass);color:#0e0e10;border-color:var(--grass-d)}
+.acc-form{display:grid;gap:10px}
+.acc-input{width:100%;padding:12px 14px;border-radius:8px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font-family:var(--mono);font-size:.92rem;transition:.15s}
+.acc-input:focus{outline:none;border-color:var(--grass)}
+.acc-reg-only{display:none}
+.acc-auth[data-mode="register"] .acc-reg-only{display:block}
+.acc-submit{margin-top:6px}
+.acc-error{color:#ff6b6b;font-size:.85rem;min-height:1em;font-family:var(--mono)}
+.acc-note{color:var(--muted);font-size:.78rem;margin-top:14px;text-align:center}
+.acc-profile__head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.acc-profile__head h3{font-size:1.4rem}
+.acc-profile__head .mono{color:var(--muted);font-size:.8rem;margin-top:4px}
+.acc-logout{padding:8px 14px;font-size:.85rem}
+.acc-h{font-size:.95rem;margin:18px 0 10px;color:var(--grass-l);letter-spacing:.5px}
+.acc-friends{display:grid;gap:8px}
+.acc-friend{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:rgba(0,0,0,.2);font-family:var(--mono);font-size:.9rem}
+.acc-friend .muted{color:var(--muted)}
+.acc-friend .btn{padding:6px 12px;font-size:.8rem}
+.acc-empty{color:var(--muted);font-size:.85rem;font-family:var(--mono)}
+.acc-search{display:flex;gap:8px;margin-bottom:10px}
+.acc-search .acc-input{flex:1}
+@media(max-width:768px){.nav__account{display:none}}
