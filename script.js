@@ -149,6 +149,43 @@ accForm.addEventListener('submit', async (e) => {
   }
 })
 
+function daysSince(ts) {
+  if (!ts) return 0
+  return Math.max(0, Math.floor((Date.now() - Number(ts)) / 86400000))
+}
+
+function fmtHours(h) {
+  const n = Number(h) || 0
+  if (n >= 1000) return (n / 1000).toFixed(1).replace('.0', '') + 'k'
+  return String(Math.floor(n))
+}
+
+function setImg(el, src) {
+  if (!el) return
+  if (src) { el.src = src; el.hidden = false } else { el.removeAttribute('src'); el.hidden = true }
+}
+
+let pfPending = { avatar: null, banner: null }
+
+function applyProfile(m) {
+  const u = m.user || {}
+  accFriends = (m.friends || accFriends || [])
+  $('#accName').textContent = u.displayName || u.username || '—'
+  $('#accMeta').textContent = '@' + (u.username || '') + (u.email ? ' · ' + (u.emailVerified ? 'email подтверждён' : 'email не подтверждён') : '')
+  $('#pfBio').textContent = u.bio || 'Пока нет описания.'
+  $('#pfDays').textContent = daysSince(u.createdAt)
+  $('#pfHours').textContent = fmtHours(u.hours)
+  $('#accFriendsCount').textContent = accFriends.length
+  const letter = (u.displayName || u.username || '?').charAt(0).toUpperCase()
+  $('#pfAvatarLetter').textContent = letter
+  $('#pfAvatarLetter').hidden = !!u.avatar
+  setImg($('#pfAvatarImg'), u.avatar)
+  setImg($('#pfBannerImg'), u.banner)
+  $('#pfName').value = u.displayName || u.username || ''
+  $('#pfBioInput').value = u.bio || ''
+  $('#pfShowHours').checked = u.showHours !== false
+}
+
 async function loadProfile() {
   try {
     const m = await apiCall('GET', '/api/me')
@@ -156,15 +193,51 @@ async function loadProfile() {
     accFriends = f.friends || []
     accAuth.hidden = true
     accProfile.hidden = false
-    $('#accName').textContent = m.user.displayName || m.user.username
-    $('#accMeta').textContent = '@' + m.user.username + ' · email ' + (m.user.emailVerified ? 'подтверждён' : 'не подтверждён')
-    $('#accFriendsCount').textContent = '(' + accFriends.length + ')'
+    pfPending = { avatar: null, banner: null }
+    applyProfile(m)
     renderFriends()
     renderFound([])
   } catch (err) {
     setToken('')
     showAuth()
   }
+}
+
+function resizeImage(file, max, quality) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type)) return reject(new Error('Нужен файл изображения'))
+    const url = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      const scale = Math.min(1, max / Math.max(img.width, img.height))
+      const w = Math.max(1, Math.round(img.width * scale))
+      const h = Math.max(1, Math.round(img.height * scale))
+      const canvas = document.createElement('canvas')
+      canvas.width = w; canvas.height = h
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h)
+      URL.revokeObjectURL(url)
+      resolve(canvas.toDataURL('image/jpeg', quality))
+    }
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Не удалось прочитать изображение')) }
+    img.src = url
+  })
+}
+
+function bindUpload(input, key, max) {
+  if (!input) return
+  input.addEventListener('change', async () => {
+    const file = input.files && input.files[0]
+    if (!file) return
+    try {
+      pfPending[key] = await resizeImage(file, max, 0.85)
+      if (key === 'avatar') { $('#pfAvatarImg').src = pfPending.avatar; $('#pfAvatarImg').hidden = false; $('#pfAvatarLetter').hidden = true }
+      else { $('#pfBannerImg').src = pfPending.banner; $('#pfBannerImg').hidden = false }
+      showToast('Изображение готово — нажмите «Сохранить»')
+    } catch (e) {
+      $('#accProfileError').textContent = e.message
+    }
+    input.value = ''
+  })
 }
 
 function friendRow(u, action) {
@@ -219,6 +292,47 @@ $('#accSearchBtn').addEventListener('click', async () => {
   try { const r = await apiCall('GET', '/api/friends/search?q=' + encodeURIComponent(q)); renderFound(r.users || []) }
   catch (err) { $('#accProfileError').textContent = err.message }
 })
+
+$('#pfEditBtn').addEventListener('click', () => {
+  $('#pfEdit').hidden = false
+  $('#pfEditBtn').hidden = true
+  $('#accProfileError').textContent = ''
+  $('#pfName').focus()
+})
+
+$('#pfCancel').addEventListener('click', () => {
+  $('#pfEdit').hidden = true
+  $('#pfEditBtn').hidden = false
+  $('#accProfileError').textContent = ''
+  pfPending = { avatar: null, banner: null }
+  loadProfile()
+})
+
+$('#pfEdit').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  $('#accProfileError').textContent = ''
+  const body = {
+    displayName: $('#pfName').value.trim(),
+    bio: $('#pfBioInput').value.trim(),
+    showHours: $('#pfShowHours').checked
+  }
+  if (pfPending.avatar) body.avatar = pfPending.avatar
+  if (pfPending.banner) body.banner = pfPending.banner
+  try {
+    const r = await apiCall('PATCH', '/api/profile', body)
+    applyProfile(r)
+    $('#pfEdit').hidden = true
+    $('#pfEditBtn').hidden = false
+    pfPending = { avatar: null, banner: null }
+    showToast('Профиль сохранён ✓')
+  } catch (err) {
+    $('#accProfileError').textContent = err.message
+  }
+})
+
+bindUpload($('#pfAvatarFile'), 'avatar', 512)
+bindUpload($('#pfBannerFile'), 'banner', 1024)
+bindUpload($('#pfBannerFile2'), 'banner', 1024)
 
 $('#accLogout').addEventListener('click', async () => {
   try { await apiCall('POST', '/api/auth/logout') } catch (_) {}

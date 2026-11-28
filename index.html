@@ -167,6 +167,7 @@
         <button class="shot reveal" data-img="img/shot-servers.jpg" data-cap="Серверы"><img src="img/shot-servers.jpg" alt="Серверы" loading="lazy" /><span>Серверы</span></button>
         <button class="shot reveal" data-img="img/shot-friends.jpg" data-cap="Друзья"><img src="img/shot-friends.jpg" alt="Друзья" loading="lazy" /><span>Друзья</span></button>
         <button class="shot reveal" data-img="img/shot-settings.jpg" data-cap="Настройки"><img src="img/shot-settings.jpg" alt="Настройки" loading="lazy" /><span>Настройки</span></button>
+        <button class="shot reveal" data-img="img/shot-console.jpg" data-cap="Консоль и логи запуска"><img src="img/shot-console.jpg" alt="Консоль" loading="lazy" /><span>Консоль</span></button>
       </div>
     </div>
   </section>
@@ -268,22 +269,53 @@
     </div>
 
     <div class="acc-profile" id="accProfile" hidden>
-      <div class="acc-profile__head">
-        <div>
-          <h3 id="accName">—</h3>
-          <p class="mono" id="accMeta"></p>
+      <div class="pf">
+        <div class="pf__banner" id="pfBanner">
+          <img id="pfBannerImg" alt="" hidden />
+          <label class="pf__upload pf__upload--banner">Сменить баннер<input type="file" id="pfBannerFile" accept="image/*" hidden /></label>
         </div>
-        <button class="btn btn--ghost acc-logout" id="accLogout">Выйти</button>
+        <div class="pf__body">
+          <div class="pf__avatar" id="pfAvatar"><img id="pfAvatarImg" alt="" hidden /><span id="pfAvatarLetter">?</span></div>
+          <div class="pf__id">
+            <h3 id="accName">—</h3>
+            <p class="mono pf__uname" id="accMeta"></p>
+            <p class="pf__bio" id="pfBio"></p>
+            <div class="pf__stats">
+              <div class="pf__stat"><b id="pfDays">0</b><span>дней с нами</span></div>
+              <div class="pf__stat"><b id="pfHours">0</b><span>часов в игре</span></div>
+              <div class="pf__stat"><b id="accFriendsCount">0</b><span>друзей</span></div>
+            </div>
+          </div>
+          <div class="pf__actions">
+            <button class="btn btn--ghost" id="pfEditBtn" type="button">Редактировать</button>
+            <button class="btn btn--ghost acc-logout" id="accLogout" type="button">Выйти</button>
+          </div>
+        </div>
+        <form class="pf__edit" id="pfEdit" hidden>
+          <label class="pf__field">Имя<input class="acc-input" id="pfName" maxlength="24" autocomplete="off" /></label>
+          <label class="pf__field">О себе<textarea class="acc-input" id="pfBioInput" maxlength="280" rows="3"></textarea></label>
+          <label class="pf__check"><input type="checkbox" id="pfShowHours" /> Показывать часы в игре</label>
+          <div class="pf__uploads">
+            <label class="pf__upload">Аватар<input type="file" id="pfAvatarFile" accept="image/*" hidden /></label>
+            <label class="pf__upload">Баннер<input type="file" id="pfBannerFile2" accept="image/*" hidden /></label>
+          </div>
+          <div class="pf__edit-actions">
+            <button class="btn btn--primary" type="submit">Сохранить</button>
+            <button class="btn btn--ghost" type="button" id="pfCancel">Отмена</button>
+          </div>
+          <div class="acc-error" id="accProfileError"></div>
+        </form>
+        <div class="pf__friends">
+          <h4 class="acc-h">Друзья</h4>
+          <div class="acc-friends" id="accFriends"></div>
+          <h4 class="acc-h">Найти друга</h4>
+          <div class="acc-search">
+            <input class="acc-input" id="accSearchInput" placeholder="Имя пользователя" />
+            <button class="btn btn--primary" id="accSearchBtn" type="button">Найти</button>
+          </div>
+          <div class="acc-friends" id="accFound"></div>
+        </div>
       </div>
-      <h4 class="acc-h">Друзья <span id="accFriendsCount">(0)</span></h4>
-      <div class="acc-friends" id="accFriends"></div>
-      <h4 class="acc-h">Найти друга</h4>
-      <div class="acc-search">
-        <input class="acc-input" id="accSearchInput" placeholder="Имя пользователя" />
-        <button class="btn btn--primary" id="accSearchBtn">Найти</button>
-      </div>
-      <div class="acc-friends" id="accFound"></div>
-      <div class="acc-error" id="accProfileError"></div>
     </div>
   </div>
 </div>
