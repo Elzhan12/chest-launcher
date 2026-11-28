@@ -276,19 +276,21 @@
         </div>
         <div class="pf__body">
           <div class="pf__avatar" id="pfAvatar"><img id="pfAvatarImg" alt="" hidden /><span id="pfAvatarLetter">?</span></div>
-          <div class="pf__id">
-            <h3 id="accName">—</h3>
-            <p class="mono pf__uname" id="accMeta"></p>
-            <p class="pf__bio" id="pfBio"></p>
-            <div class="pf__stats">
-              <div class="pf__stat"><b id="pfDays">0</b><span>дней с нами</span></div>
-              <div class="pf__stat"><b id="pfHours">0</b><span>часов в игре</span></div>
-              <div class="pf__stat"><b id="accFriendsCount">0</b><span>друзей</span></div>
+          <div class="pf__head">
+            <div class="pf__id">
+              <h3 id="accName">—</h3>
+              <p class="mono pf__uname" id="accMeta"></p>
+            </div>
+            <div class="pf__actions">
+              <button class="btn btn--ghost" id="pfEditBtn" type="button">Редактировать</button>
+              <button class="btn btn--ghost acc-logout" id="accLogout" type="button">Выйти</button>
             </div>
           </div>
-          <div class="pf__actions">
-            <button class="btn btn--ghost" id="pfEditBtn" type="button">Редактировать</button>
-            <button class="btn btn--ghost acc-logout" id="accLogout" type="button">Выйти</button>
+          <p class="pf__bio" id="pfBio"></p>
+          <div class="pf__stats">
+            <div class="pf__stat"><b id="pfDays">0</b><span>дней с нами</span></div>
+            <div class="pf__stat"><b id="pfHours">0</b><span>часов в игре</span></div>
+            <div class="pf__stat"><b id="accFriendsCount">0</b><span>друзей</span></div>
           </div>
         </div>
         <form class="pf__edit" id="pfEdit" hidden>
