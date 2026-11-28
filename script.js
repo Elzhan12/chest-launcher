@@ -18,9 +18,11 @@ onScroll()
 
 /* cursor glow */
 const glow = $('#cursorGlow')
-if (glow) window.addEventListener('mousemove', (e) => {
-  glow.style.transform = `translate(${e.clientX - 150}px, ${e.clientY - 150}px)`
-})
+if (glow && !matchMedia('(pointer: coarse)').matches) {
+  window.addEventListener('mousemove', (e) => {
+    glow.style.transform = `translate(${e.clientX - 150}px, ${e.clientY - 150}px)`
+  })
+}
 
 /* burger */
 const burger = $('#burger')
@@ -33,64 +35,40 @@ if (burger && nav) {
 /* reveal */
 const io = new IntersectionObserver((es) => es.forEach((en) => {
   if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target) }
-}), { threshold: 0.15 })
+}), { threshold: 0.12 })
 $$('.reveal').forEach((el) => io.observe(el))
 
-/* count-up */
-const cio = new IntersectionObserver((es) => es.forEach((en) => {
-  if (!en.isIntersecting) return
-  cio.unobserve(en.target)
-  const el = en.target
-  const end = +el.dataset.count
-  const t0 = performance.now()
-  const dur = 1200
-  const step = (t) => {
-    const k = Math.min(1, (t - t0) / dur)
-    el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)))
-    if (k < 1) requestAnimationFrame(step)
-  }
-  requestAnimationFrame(step)
-}), { threshold: 0.6 })
-$$('[data-count]').forEach((el) => cio.observe(el))
-
-/* cube parallax */
-if (!matchMedia('(pointer: coarse)').matches) {
-  const cubes = $$('.cube')
-  window.addEventListener('mousemove', (e) => {
-    const x = (e.clientX / innerWidth - 0.5) * 2
-    const y = (e.clientY / innerHeight - 0.5) * 2
-    cubes.forEach((c) => {
-      const d = +c.dataset.depth || 20
-      c.style.transform = `translate(${x * d}px, ${y * d}px)`
-    })
-  })
-}
-
-/* download + toast */
-const toast = $('#toast')
+/* toast */
+const toastEl = $('#toast')
 let tt
 function showToast(t) {
-  if (!toast) return
-  toast.textContent = t
-  toast.classList.add('show')
+  if (!toastEl) return
+  toastEl.textContent = t
+  toastEl.classList.add('show')
   clearTimeout(tt)
-  tt = setTimeout(() => toast.classList.remove('show'), 1800)
+  tt = setTimeout(() => toastEl.classList.remove('show'), 2000)
 }
-const dl = $('#downloadBtn')
-if (dl) dl.addEventListener('click', () => showToast('Ссылка на скачивание скоро появится ✓'))
-/* bg mobs parallax */
-if (!matchMedia('(pointer: coarse)').matches) {
-  const mobs = Array.from(document.querySelectorAll('.bgmob'))
-  window.addEventListener('mousemove', (e) => {
-    const x = (e.clientX / innerWidth - 0.5) * 2
-    const y = (e.clientY / innerHeight - 0.5) * 2
-    mobs.forEach((m) => {
-      const d = +m.dataset.depth || 15
-      m.style.setProperty('--px', (x * d).toFixed(1))
-      m.style.setProperty('--py', (y * d).toFixed(1))
-    })
-  })
+
+/* lightbox */
+const lb = $('#lightbox')
+const lbImg = $('#lightboxImg')
+const lbCap = $('#lightboxCap')
+function openLightbox(src, cap) {
+  if (!lb) return
+  lbImg.src = src
+  lbImg.alt = cap || ''
+  lbCap.textContent = cap || ''
+  lb.classList.add('is-open')
+  lb.setAttribute('aria-hidden', 'false')
 }
+function closeLightbox() {
+  if (!lb) return
+  lb.classList.remove('is-open')
+  lb.setAttribute('aria-hidden', 'true')
+}
+$$('.shot[data-img]').forEach((b) => b.addEventListener('click', () => openLightbox(b.dataset.img, b.dataset.cap)))
+if ($('#lightboxClose')) $('#lightboxClose').addEventListener('click', closeLightbox)
+if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox() })
 
 /* ===== account (единый аккаунт Chest) ===== */
 const API = (window.CHEST_API_URL || 'http://localhost:8787').replace(/\/$/, '')
@@ -253,4 +231,8 @@ $('#accLogout').addEventListener('click', async () => {
 if (accBtn) accBtn.addEventListener('click', openAccount)
 if (accClose) accClose.addEventListener('click', closeAccount)
 if (accOverlay) accOverlay.addEventListener('click', (e) => { if (e.target === accOverlay) closeAccount() })
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAccount() })
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return
+  closeAccount()
+  closeLightbox()
+})
