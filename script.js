@@ -350,3 +350,126 @@ document.addEventListener('keydown', (e) => {
   closeAccount()
   closeLightbox()
 })
+
+/* ---------- interactive launcher demo ---------- */
+;(function demoLauncher() {
+  const root = $('#demo')
+  if (!root) return
+
+  const navs = $$('.demo__nav', root)
+  const panels = $$('.demo__panel', root)
+  const show = (name) => {
+    navs.forEach((b) => {
+      const on = b.dataset.demo === name
+      b.classList.toggle('is-active', on)
+      b.setAttribute('aria-selected', on ? 'true' : 'false')
+    })
+    panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === name))
+  }
+  navs.forEach((b) => b.addEventListener('click', () => show(b.dataset.demo)))
+
+  const playBtn = $('#demoPlay')
+  const bar = $('#demoProgress i')
+  const status = $('#demoStatus')
+  let playing = false
+  playBtn.addEventListener('click', () => {
+    if (playing) return
+    playing = true
+    playBtn.disabled = true
+    playBtn.textContent = 'Запуск…'
+    status.textContent = 'Проверяю файлы игры…'
+    bar.style.width = '0%'
+    let p = 0
+    const tick = setInterval(() => {
+      p += 8 + Math.random() * 10
+      if (p >= 100) {
+        p = 100
+        clearInterval(tick)
+        bar.style.width = '100%'
+        status.textContent = 'Игра запущена · 1.21.4 Fabric'
+        playBtn.textContent = 'Играть снова'
+        playBtn.disabled = false
+        playing = false
+        showToast('Демо: игра запущена ✓')
+        return
+      }
+      bar.style.width = p + '%'
+      status.textContent = p < 45 ? 'Загружаю библиотеки…' : p < 80 ? 'Проверяю моды…' : 'Почти готово…'
+    }, 220)
+  })
+
+  root.addEventListener('click', (e) => {
+    const playVer = e.target.closest('[data-play-ver]')
+    if (playVer) {
+      showToast('Демо: запуск выбранной версии')
+      show('home')
+      if (!playing) playBtn.click()
+    }
+  })
+
+  $$('[data-install-ver]', root).forEach((b) => b.addEventListener('click', () => {
+    const li = b.closest('li')
+    if (b.disabled) return
+    b.disabled = true
+    b.textContent = 'Загрузка…'
+    let p = 0
+    const tick = setInterval(() => {
+      p += 12
+      if (p >= 100) {
+        clearInterval(tick)
+        b.textContent = 'Играть'
+        b.className = 'btn btn--ghost btn--sm'
+        b.removeAttribute('data-install-ver')
+        b.setAttribute('data-play-ver', '')
+        li.querySelector('.tag').className = 'tag tag--ok'
+        li.querySelector('.tag').textContent = 'есть'
+        $('#demoVerStatus').textContent = 'Версия установлена · можно играть'
+        showToast('Демо: версия установлена ✓')
+        return
+      }
+      b.textContent = p + '%'
+    }, 160)
+  }))
+
+  const modStatus = $('#demoModStatus')
+  const modCount = () => {
+    const all = $$('[data-mod]', root)
+    const on = all.filter((li) => li.querySelector('.switch').classList.contains('is-on')).length
+    modStatus.textContent = 'Включено ' + on + ' из ' + all.length
+  }
+  $$('[data-mod] .switch', root).forEach((sw) => sw.addEventListener('click', () => {
+    const on = sw.classList.toggle('is-on')
+    sw.setAttribute('aria-checked', on ? 'true' : 'false')
+    modCount()
+  }))
+  $$('.demo__set .switch', root).forEach((sw) => sw.addEventListener('click', () => {
+    const on = sw.classList.toggle('is-on')
+    sw.setAttribute('aria-checked', on ? 'true' : 'false')
+  }))
+
+  const modSearch = $('#demoModSearch')
+  if (modSearch) modSearch.addEventListener('input', () => {
+    const q = modSearch.value.trim().toLowerCase()
+    $$('[data-mod]', root).forEach((li) => {
+      li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none'
+    })
+  })
+
+  const pingBtn = $('#demoPing')
+  if (pingBtn) pingBtn.addEventListener('click', () => {
+    $$('[data-ping]', root).forEach((el) => {
+      el.textContent = (12 + Math.floor(Math.random() * 70)) + ' ms'
+    })
+    pingBtn.textContent = 'Проверено ✓'
+    setTimeout(() => { pingBtn.textContent = 'Проверить пинг' }, 1600)
+  })
+
+  $$('[data-join]', root).forEach((b) => b.addEventListener('click', () => showToast('Демо: подключение к серверу')))
+  $$('[data-chat]', root).forEach((b) => b.addEventListener('click', () => showToast('Демо: чат откроется в лаунчере')))
+
+  const ram = $('#demoRam')
+  const ramVal = $('#demoRamVal')
+  if (ram && ramVal) ram.addEventListener('input', () => {
+    ramVal.textContent = ram.value + ' МБ'
+  })
+})()
