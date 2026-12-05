@@ -1,438 +1,1141 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Chest Launcher — премиальный лаунчер Minecraft</title>
-<meta name="description" content="Chest Launcher — премиальный лаунчер Minecraft: установка версий и загрузчиков, менеджер модов с проверкой совместимости, авто-Java, аккаунт, друзья и диагностика. Скачать для Windows 10/11 x64." />
-<meta name="theme-color" content="#0b0f0c" />
-<link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-<div class="progress" id="progress"></div>
-<div class="glow" id="cursorGlow" aria-hidden="true"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chest Launcher — премиальный лаунчер Minecraft</title>
+    <meta
+      name="description"
+      content="Chest Launcher — премиальный лаунчер Minecraft: установка версий и загрузчиков, менеджер модов с проверкой совместимости, авто-Java, аккаунт, друзья и диагностика. Скачать для Windows 10/11 x64."
+    />
+    <meta name="theme-color" content="#101211" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
 
-<header class="header" id="header">
-  <div class="container header__inner">
-    <a href="#top" class="logo"><span class="logo__mark">C</span>CHEST<span class="logo__thin">LAUNCHER</span></a>
-    <nav class="nav" id="nav">
-      <a href="#top">Главная</a>
-      <a href="#demo">Демо</a>
-      <a href="#features">Возможности</a>
-      <a href="#gallery">Галерея</a>
-      <a href="#download">Скачать</a>
-      <a href="#faq">FAQ</a>
-      <button class="nav__account" id="accountBtn">Аккаунт</button>
-    </nav>
-    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
-  </div>
-</header>
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="#top" class="logo" aria-label="Chest Launcher — главная"
+          ><svg
+            class="logo__mark"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12V7h22v5M5 15h22v11H5zM3 12h26v5H3z"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path d="M14 13h4v7h-4z" fill="currentColor" /></svg
+          ><span>Chest<span class="logo__thin"> Launcher</span></span></a
+        >
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <a href="#top">Главная</a>
+          <a href="#demo">Демо</a>
+          <a href="#features">Возможности</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#download">Скачать</a>
+          <a href="#faq">FAQ</a>
+          <button class="nav__account" id="accountBtn">Аккаунт</button>
+        </nav>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="container hero__content">
-      <p class="hero__crumb mono">MINECRAFT JAVA · WINDOWS 10/11 x64</p>
-      <h1 class="hero__title">CHEST<br /><span>LAUNCHER</span></h1>
-      <p class="hero__lead">Твой Minecraft. Твои версии. Твои правила.</p>
-      <p class="hero__text">Удобный лаунчер Minecraft с автоматической установкой игровых файлов, поддержкой загрузчиков, управлением модами и собственными настройками.</p>
-      <div class="hero__buttons">
-        <a href="#download" class="btn btn--primary btn--lg">Скачать лаунчер</a>
-        <a href="#features" class="btn btn--ghost btn--lg">Возможности</a>
-      </div>
-      <div class="hero__meta mono">
-        <span>Версия 1.0.0</span>
-        <span>75 МБ · portable</span>
-        <span>Windows x64</span>
-      </div>
-    </div>
-
-    <div class="container hero__demo reveal">
-      <div class="demo reveal" id="demo">
-      <div class="demo__bar">
-      <span class="demo__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="demo__title mono">Chest Launcher 1.0.0</span>
-      <span class="demo__hint mono">демо · кликай</span>
-      </div>
-      <div class="demo__body">
-      <aside class="demo__side" role="tablist" aria-label="Разделы лаунчера">
-      <button class="demo__nav is-active" data-demo="home" role="tab" aria-selected="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Главная
-      </button>
-      <button class="demo__nav" data-demo="versions" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>Версии
-      </button>
-      <button class="demo__nav" data-demo="mods" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>Моды
-      </button>
-      <button class="demo__nav" data-demo="servers" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01"/><path d="M7 17h.01"/></svg>Серверы
-      </button>
-      <button class="demo__nav" data-demo="friends" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 010 5.8"/><path d="M17.5 14.5c2.1.6 3.5 2.3 3.5 4.5"/></svg>Друзья
-      </button>
-      <button class="demo__nav" data-demo="settings" role="tab" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M5 5l2 2"/><path d="M17 17l2 2"/><path d="M19 5l-2 2"/><path d="M7 17l-2 2"/></svg>Настройки
-      </button>
-      <div class="demo__user">
-      <span class="demo__ava">C</span>
-      <span class="demo__uname">Игрок<small>офлайн-профиль</small></span>
-      </div>
-      </aside>
-      <div class="demo__main">
-      <section class="demo__panel is-active" data-panel="home" role="tabpanel">
-      <p class="demo__eyebrow mono">ТВОЯ СБОРКА</p>
-      <h3 class="demo__h">Готов к игре</h3>
-      <div class="demo__ver">
-      <span class="demo__ver-id mono">1.21.4 · Fabric</span>
-      <span class="tag tag--ok">установлено</span>
-      </div>
-      <div class="demo__playwrap">
-      <button class="btn btn--primary btn--lg demo__play" id="demoPlay">Играть</button>
-      <div class="demo__progress" id="demoProgress"><i></i></div>
-      <p class="demo__status mono" id="demoStatus">Нажми «Играть» — покажу запуск</p>
-      </div>
-      <div class="demo__stats">
-      <div><b>1.21.4</b><span>версия</span></div>
-      <div><b>24</b><span>мода</span></div>
-      <div><b>Java 21</b><span>авто</span></div>
-      </div>
-      </section>
-      <section class="demo__panel" data-panel="versions" role="tabpanel">
-      <p class="demo__eyebrow mono">УСТАНОВЛЕННЫЕ И ДОСТУПНЫЕ</p>
-      <h3 class="demo__h">Версии и загрузчики</h3>
-      <ul class="demo__list" id="demoVers">
-      <li><span class="demo__li-main"><b>1.21.4</b><small class="mono">Fabric 0.20.1</small></span><span class="tag tag--ok">есть</span><button class="btn btn--ghost btn--sm" data-play-ver>Играть</button></li>
-      <li><span class="demo__li-main"><b>1.20.1</b><small class="mono">Vanilla</small></span><span class="tag tag--ok">есть</span><button class="btn btn--ghost btn--sm" data-play-ver>Играть</button></li>
-      <li><span class="demo__li-main"><b>1.16.5</b><small class="mono">Quilt 0.31.0</small></span><span class="tag tag--beta">нет</span><button class="btn btn--primary btn--sm" data-install-ver>Установить</button></li>
-      </ul>
-      <p class="demo__status mono" id="demoVerStatus">Нажми «Установить» — увидишь загрузку</p>
-      </section>
-      <section class="demo__panel" data-panel="mods" role="tabpanel">
-      <p class="demo__eyebrow mono">МОДРИНТ · СОВМЕСТИМОСТЬ</p>
-      <h3 class="demo__h">Менеджер модов</h3>
-      <input class="acc-input demo__search" id="demoModSearch" placeholder="Поиск мода…" />
-      <ul class="demo__list demo__mods" id="demoMods">
-      <li data-mod><span class="demo__li-main"><b>Sodium</b><small class="mono">производительность</small></span><span class="tag tag--ok">✓</span><button class="switch is-on" role="switch" aria-checked="true" aria-label="Sodium"></button></li>
-      <li data-mod><span class="demo__li-main"><b>Lithium</b><small class="mono">оптимизация</small></span><span class="tag tag--ok">✓</span><button class="switch is-on" role="switch" aria-checked="true" aria-label="Lithium"></button></li>
-      <li data-mod><span class="demo__li-main"><b>Iris Shaders</b><small class="mono">шейдеры</small></span><span class="tag tag--ok">✓</span><button class="switch is-on" role="switch" aria-checked="true" aria-label="Iris Shaders"></button></li>
-      <li data-mod><span class="demo__li-main"><b>Mod Menu</b><small class="mono">интерфейс</small></span><span class="tag tag--ok">✓</span><button class="switch" role="switch" aria-checked="false" aria-label="Mod Menu"></button></li>
-      </ul>
-      <p class="demo__status mono" id="demoModStatus">Включено 3 из 4</p>
-      </section>
-      <section class="demo__panel" data-panel="servers" role="tabpanel">
-      <p class="demo__eyebrow mono">СОХРАНЁННЫЕ СЕРВЕРЫ</p>
-      <h3 class="demo__h">Серверы</h3>
-      <ul class="demo__list" id="demoSrv">
-      <li><span class="demo__li-main"><b>play.chestlauncher.ru</b><small class="mono">42 / 100 игроков</small></span><span class="demo__ping" data-ping>24 ms</span><button class="btn btn--ghost btn--sm" data-join>Войти</button></li>
-      <li><span class="demo__li-main"><b>build.chestlauncher.ru</b><small class="mono">8 / 40 игроков</small></span><span class="demo__ping" data-ping>61 ms</span><button class="btn btn--ghost btn--sm" data-join>Войти</button></li>
-      <li><span class="demo__li-main"><b>lobby.chestlauncher.ru</b><small class="mono">0 / 200 игроков</small></span><span class="demo__ping" data-ping>—</span><button class="btn btn--ghost btn--sm" data-join>Войти</button></li>
-      </ul>
-      <button class="btn btn--ghost btn--sm demo__check" id="demoPing">Проверить пинг</button>
-      </section>
-      <section class="demo__panel" data-panel="friends" role="tabpanel">
-      <p class="demo__eyebrow mono">СЕРВЕР АККАУНТОВ CHEST</p>
-      <h3 class="demo__h">Друзья</h3>
-      <ul class="demo__list demo__friends" id="demoFriends">
-      <li><span class="demo__ava demo__ava--sm">N</span><span class="demo__li-main"><b>Nick</b><small>в игре · 1.21.4</small></span><button class="btn btn--ghost btn--sm" data-chat>Написать</button></li>
-      <li><span class="demo__ava demo__ava--sm">M</span><span class="demo__li-main"><b>Mira</b><small>в сети</small></span><button class="btn btn--ghost btn--sm" data-chat>Написать</button></li>
-      <li><span class="demo__ava demo__ava--sm demo__ava--off">K</span><span class="demo__li-main"><b>Kirill</b><small>был 2 ч назад</small></span><button class="btn btn--ghost btn--sm" data-chat>Написать</button></li>
-      </ul>
-      <p class="demo__status mono">Заявки, статусы и чат — в реальном лаунчере</p>
-      </section>
-      <section class="demo__panel" data-panel="settings" role="tabpanel">
-      <p class="demo__eyebrow mono">НАСТРОЙКИ</p>
-      <h3 class="demo__h">Параметры игры</h3>
-      <div class="demo__set">
-      <label class="demo__set-label" for="demoRam">Выделение ОЗУ <b class="mono" id="demoRamVal">4096 МБ</b></label>
-      <input type="range" id="demoRam" min="2048" max="16384" step="512" value="4096" />
-      </div>
-      <div class="demo__set demo__set--row">
-      <span>Закрывать лаунчер после запуска</span>
-      <button class="switch is-on" role="switch" aria-checked="true" aria-label="Закрывать лаунчер"></button>
-      </div>
-      <div class="demo__set demo__set--row">
-      <span>Проверять обновления</span>
-      <button class="switch is-on" role="switch" aria-checked="true" aria-label="Проверять обновления"></button>
-      </div>
-      <div class="demo__set demo__set--row">
-      <span>Язык интерфейса</span>
-      <span class="tag tag--ok">Русский</span>
-      </div>
-      </section>
-      </div>
-      </div>
-      </div>
-      </div>
-  </section>
-
-  <section id="features" class="section">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="section-label mono">[ 01 ] Возможности</p>
-        <h2>Что умеет <em>Chest Launcher</em></h2>
-        <p class="sec-sub">Только реализованные функции — проверено по исходному коду лаунчера.</p>
-      </div>
-
-      <div class="bento">
-        <article class="b-card wide reveal">
-          <div class="b-card__ic">⬇</div>
-          <h3>Установка Minecraft</h3>
-          <p>Скачивание игровых версий с официальных манифестов Mojang, автоматическая загрузка библиотек, ресурсов и нативных файлов. Установленные версии можно переименовывать и удалять, а сборки — держать в отдельных профилях.</p>
-          <ul class="b-list">
-            <li>Авто-загрузка файлов игры</li>
-            <li>Управление версиями</li>
-            <li>Отдельные профили-сборки</li>
-          </ul>
-        </article>
-
-        <article class="b-card reveal">
-          <div class="b-card__ic">🧩</div>
-          <h3>Загрузчики</h3>
-          <p>Vanilla, Fabric и Quilt устанавливаются напрямую. Forge и NeoForge — через официальный установщик (статус бета, проверяется).</p>
-          <div class="tags">
-            <span class="tag tag--ok">Vanilla</span>
-            <span class="tag tag--ok">Fabric</span>
-            <span class="tag tag--ok">Quilt</span>
-            <span class="tag tag--beta">Forge · бета</span>
-            <span class="tag tag--beta">NeoForge · бета</span>
-          </div>
-        </article>
-
-        <article class="b-card reveal">
-          <div class="b-card__ic">🧠</div>
-          <h3>Менеджер модов</h3>
-          <p>Поиск по каталогу Modrinth, установка с проверкой совместимости, автоматические зависимости, отключение и удаление без потери файлов.</p>
-          <ul class="b-list">
-            <li>Проверка версии MC и загрузчика</li>
-            <li>Авто-зависимости и защита от дублей</li>
-            <li>Статусы: совместим / нет / неизвестно</li>
-          </ul>
-        </article>
-
-        <article class="b-card reveal">
-          <div class="b-card__ic">☕</div>
-          <h3>Автоматическая Java</h3>
-          <p>Лаунчер определяет нужную версию Java для выбранной игры и сам скачивает её (Adoptium Temurin JRE), если подходящая не найдена.</p>
-        </article>
-
-        <article class="b-card reveal">
-          <div class="b-card__ic">👤</div>
-          <h3>Аккаунты</h3>
-          <p>Вход через Microsoft и офлайн-профиль с устойчивым UUID. На сайте — регистрация и авторизация с единым сервером аккаунтов Chest.</p>
-        </article>
-
-        <article class="b-card reveal">
-          <div class="b-card__ic">★</div>
-          <h3>Друзья</h3>
-          <p>Поиск игроков, заявки в друзья, список друзей, статусы в игре, приглашения и чат в реальном времени через сервер Chest.</p>
-        </article>
-
-        <article class="b-card reveal">
-          <div class="b-card__ic">🖥</div>
-          <h3>Серверы</h3>
-          <p>Сохранённые серверы в <span class="mono">servers.dat</span>, пинг статуса, версия и количество игроков, подключение в один клик.</p>
-        </article>
-
-        <article class="b-card wide reveal">
-          <div class="b-card__ic">📋</div>
-          <h3>Консоль и диагностика</h3>
-          <p>Живые логи запуска, разбор crash-report и latest.log: лаунчер определяет категорию сбоя — библиотеки, Java, LWJGL, моды или отсутствующие файлы — и подсказывает решение.</p>
-          <ul class="b-list">
-            <li>Просмотр логов и статуса запуска</li>
-            <li>Диагностика причин вылета</li>
-            <li>Подсказки по исправлению</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="why" class="section section--alt">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="section-label mono">[ 02 ] Почему Chest</p>
-        <h2>Преимущества</h2>
-      </div>
-      <div class="why">
-        <div class="why__item reveal"><span class="why__num mono">01</span><h3>Управление версиями</h3><p>Любая версия и загрузчик в пару кликов, без ручной правки файлов.</p></div>
-        <div class="why__item reveal"><span class="why__num mono">02</span><h3>Автоматизация</h3><p>Игра, библиотеки, ресурсы и Java устанавливаются сами.</p></div>
-        <div class="why__item reveal"><span class="why__num mono">03</span><h3>Современный интерфейс</h3><p>Тёмная тема, понятные статусы и живые логи.</p></div>
-        <div class="why__item reveal"><span class="why__num mono">04</span><h3>Модификации</h3><p>Моды с проверкой совместимости и зависимостей.</p></div>
-        <div class="why__item reveal"><span class="why__num mono">05</span><h3>Профиль игрока</h3><p>Аккаунт, друзья и приглашения в одном месте.</p></div>
-        <div class="why__item reveal"><span class="why__num mono">06</span><h3>Диагностика</h3><p>Понятная причина вылета вместо «игра не запускается».</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery" class="section">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="section-label mono">[ 03 ] Галерея</p>
-        <h2>Посмотри на <em>Chest Launcher</em></h2>
-        <p class="sec-sub">Скриншоты реального интерфейса программы.</p>
-      </div>
-      <div class="gallery">
-        <button class="shot reveal" data-img="img/shot-home.jpg" data-cap="Главное окно"><img src="img/shot-home.jpg" alt="Главное окно" loading="lazy" /><span>Главная</span></button>
-        <button class="shot reveal" data-img="img/shot-versions.jpg" data-cap="Выбор версии Minecraft"><img src="img/shot-versions.jpg" alt="Выбор версии" loading="lazy" /><span>Версии</span></button>
-        <button class="shot reveal" data-img="img/shot-mods.jpg" data-cap="Менеджер модов"><img src="img/shot-mods.jpg" alt="Менеджер модов" loading="lazy" /><span>Моды</span></button>
-        <button class="shot reveal" data-img="img/shot-servers.jpg" data-cap="Серверы"><img src="img/shot-servers.jpg" alt="Серверы" loading="lazy" /><span>Серверы</span></button>
-        <button class="shot reveal" data-img="img/shot-friends.jpg" data-cap="Друзья"><img src="img/shot-friends.jpg" alt="Друзья" loading="lazy" /><span>Друзья</span></button>
-        <button class="shot reveal" data-img="img/shot-settings.jpg" data-cap="Настройки"><img src="img/shot-settings.jpg" alt="Настройки" loading="lazy" /><span>Настройки</span></button>
-        <button class="shot reveal" data-img="img/shot-console.jpg" data-cap="Консоль и логи запуска"><img src="img/shot-console.jpg" alt="Консоль" loading="lazy" /><span>Консоль</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section id="download" class="section section--cta">
-    <div class="container">
-      <div class="dl reveal">
-        <div class="dl__head">
-          <p class="section-label mono">[ 04 ] Скачать</p>
-          <h2>Начни играть с <em>Chest Launcher</em></h2>
-          <p class="sec-sub">Актуальная сборка 1.0.0 · 75 МБ · Windows 10/11 x64 · portable</p>
-        </div>
-        <a class="btn btn--primary btn--lg btn--download" href="download/ChestLauncher.exe" download>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 12l5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span>Скачать для Windows</span>
-        </a>
-        <div class="dl__grid">
-          <div class="dl__col">
-            <h3>Системные требования</h3>
-            <ul class="b-list">
-              <li>Windows 10 или 11 (x64)</li>
-              <li>4 ГБ ОЗУ и больше</li>
-              <li>Java 8 / 17 / 21 — скачивается автоматически</li>
-              <li>Интернет для первой установки</li>
-            </ul>
-          </div>
-          <div class="dl__col">
-            <h3>Установка</h3>
-            <ol class="steps">
-              <li>Скачай <span class="mono">ChestLauncher.exe</span></li>
-              <li>Запусти файл — программа не требует установки</li>
-              <li>Выбери версию и загрузчик, нажми «Играть»</li>
-            </ol>
-          </div>
-        </div>
-        <p class="dl__note mono">Файл: download/ChestLauncher.exe · 78 664 361 байт</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" class="section section--alt">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="section-label mono">[ 05 ] FAQ</p>
-        <h2>Частые вопросы</h2>
-      </div>
-      <div class="faq">
-        <details class="faq__item reveal"><summary>Что такое Chest Launcher?</summary><p>Это лаунчер Minecraft Java для Windows: устанавливает игру и загрузчики, управляет модами, профилями, аккаунтом и друзьями, показывает логи и диагностику сбоев.</p></details>
-        <details class="faq__item reveal"><summary>Какие версии Minecraft поддерживаются?</summary><p>Любые версии из официального манифеста Mojang, включая 1.16.5 и новее. Для старых версий автоматически подбирается подходящая Java.</p></details>
-        <details class="faq__item reveal"><summary>Можно ли установить Forge и Fabric?</summary><p>Fabric и Quilt устанавливаются напрямую и поддерживаются полностью. Forge и NeoForge устанавливаются через официальный установщик и находятся в статусе беты.</p></details>
-        <details class="faq__item reveal"><summary>Как устанавливать моды?</summary><p>Открой раздел «Моды», найди мод, нажми «Установить». Лаунчер проверит совместимость с версией и загрузчиком, установит обязательные зависимости и покажет проблемные моды в разделе совместимости.</p></details>
-        <details class="faq__item reveal"><summary>Нужна ли Java?</summary><p>Нет, если подходящая версия не найдена — лаунчер сам скачает Temurin JRE. Можно также указать свой путь к Java в настройках.</p></details>
-        <details class="faq__item reveal"><summary>Где хранятся игровые файлы?</summary><p>По умолчанию в <span class="mono">%APPDATA%\.chestlauncher</span>. Сборки-профили лежат в папке <span class="mono">instances</span>.</p></details>
-        <details class="faq__item reveal"><summary>Что делать, если игра не запускается?</summary><p>Открой «Консоль» и нажми «Диагностика»: лаунчер определит категорию проблемы (библиотеки, Java, LWJGL, моды или файлы игры) и подскажет решение. Часто помогает переустановка версии.</p></details>
-        <details class="faq__item reveal"><summary>Как скачать лаунчер?</summary><p>Нажми «Скачать для Windows» в разделе «Скачать» — файл <span class="mono">ChestLauncher.exe</span> скачается напрямую с сайта.</p></details>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="container footer__inner">
-    <p>© <span id="year"></span> Chest Launcher. Неофициальный фан-проект, не связан с Mojang или Microsoft.</p>
-    <div class="footer__links"><a href="#top">Наверх</a><a href="#features">Возможности</a><a href="#download">Скачать</a><a href="#faq">FAQ</a></div>
-  </div>
-</footer>
-
-<div class="toast" id="toast"></div>
-
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">×</button>
-  <figure class="lightbox__fig">
-    <img id="lightboxImg" src="" alt="" />
-    <figcaption class="mono" id="lightboxCap"></figcaption>
-  </figure>
-</div>
-
-<script>window.CHEST_API_URL = 'https://chest-accounts.onrender.com';</script>
-
-<div class="acc-overlay" id="accOverlay" aria-hidden="true">
-  <div class="acc-modal" role="dialog" aria-modal="true" aria-label="Аккаунт">
-    <button class="acc-close" id="accClose" aria-label="Закрыть">×</button>
-
-    <div class="acc-auth" id="accAuth">
-      <div class="acc-tabs">
-        <button class="acc-tab is-active" data-mode="login">Вход</button>
-        <button class="acc-tab" data-mode="register">Регистрация</button>
-      </div>
-      <form class="acc-form" id="accForm" autocomplete="on">
-        <input class="acc-input" name="username" placeholder="Имя пользователя" required />
-        <input class="acc-input" name="email" type="email" placeholder="Email" class="acc-reg-only" />
-        <input class="acc-input" name="displayName" placeholder="Отображаемое имя" class="acc-reg-only" />
-        <input class="acc-input" name="password" type="password" placeholder="Пароль" required />
-        <input class="acc-input" name="password2" type="password" placeholder="Повторите пароль" class="acc-reg-only" />
-        <div class="acc-error" id="accError"></div>
-        <button class="btn btn--primary acc-submit" type="submit" id="accSubmit">Войти</button>
-      </form>
-      <p class="acc-note mono">Единый сервер аккаунтов Chest: сайт и лаунчер.</p>
-    </div>
-
-    <div class="acc-profile" id="accProfile" hidden>
-      <div class="pf">
-        <div class="pf__banner" id="pfBanner">
-          <img id="pfBannerImg" alt="" hidden />
-          <label class="pf__upload pf__upload--banner">Сменить баннер<input type="file" id="pfBannerFile" accept="image/*" hidden /></label>
-        </div>
-        <div class="pf__body">
-          <div class="pf__avatar" id="pfAvatar"><img id="pfAvatarImg" alt="" hidden /><span id="pfAvatarLetter">?</span></div>
-          <div class="pf__head">
-            <div class="pf__id">
-              <h3 id="accName">—</h3>
-              <p class="mono pf__uname" id="accMeta"></p>
+    <main id="top">
+      <section class="hero">
+        <div class="container hero__layout">
+          <div class="hero__content">
+            <p class="hero__crumb mono">Minecraft Java · Windows 10/11 x64</p>
+            <h1 class="hero__title">
+              Твой Minecraft.<br /><span>Твои правила.</span>
+            </h1>
+            <p class="hero__lead">
+              От первой установки до собственной сборки — всё начинается с
+              Chest.
+            </p>
+            <p class="hero__text">
+              Версии, моды и друзья в одном лаунчере. Игровые файлы и подходящая
+              Java устанавливаются автоматически.
+            </p>
+            <div class="hero__buttons">
+              <a href="#download" class="btn btn--primary btn--lg"
+                >Скачать Chest Launcher</a
+              >
+              <a href="#features" class="btn btn--ghost btn--lg"
+                >Посмотреть возможности <span aria-hidden="true">↗</span></a
+              >
             </div>
-            <div class="pf__actions">
-              <button class="btn btn--ghost" id="pfEditBtn" type="button">Редактировать</button>
-              <button class="btn btn--ghost acc-logout" id="accLogout" type="button">Выйти</button>
+            <div class="hero__meta mono">
+              <span>Версия 1.0.0</span>
+              <span>75,4 МБ · portable</span>
+              <span>Windows x64</span>
             </div>
           </div>
-          <p class="pf__bio" id="pfBio"></p>
-          <div class="pf__stats">
-            <div class="pf__stat"><b id="pfDays">0</b><span>дней с нами</span></div>
-            <div class="pf__stat"><b id="pfHours">0</b><span>часов в игре</span></div>
-            <div class="pf__stat"><b id="accFriendsCount">0</b><span>друзей</span></div>
+          <figure class="hero__visual">
+            <div class="hero__visual-label">
+              <span>Chest Launcher</span
+              ><span class="mono">01 / Главное окно</span>
+            </div>
+            <img
+              src="img/shot-home.jpg"
+              width="1100"
+              height="720"
+              alt="Главное окно Chest Launcher: выбор версии, запуск Minecraft и последние сборки"
+              fetchpriority="high"
+            />
+            <figcaption>
+              <span class="status-dot" aria-hidden="true"></span> Реальный
+              интерфейс. Всё нужное перед запуском.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="container hero__demo">
+          <div class="demo-intro">
+            <p class="section-label">Знакомство с лаунчером</p>
+            <p>
+              Попробуй интерфейс прямо здесь <span aria-hidden="true">↓</span>
+            </p>
+          </div>
+          <div class="demo" id="demo">
+            <div class="demo__bar">
+              <span class="demo__dots" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
+              <span class="demo__title mono">Chest Launcher 1.0.0</span>
+              <span class="demo__hint"
+                >Интерактивное демо · данные примера</span
+              >
+            </div>
+            <div class="demo__body">
+              <aside
+                class="demo__side"
+                role="tablist"
+                aria-label="Разделы лаунчера"
+              >
+                <button
+                  class="demo__nav is-active"
+                  data-demo="home"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M3 11l9-8 9 8" />
+                    <path d="M5 10v10h14V10" /></svg
+                  >Главная
+                </button>
+                <button
+                  class="demo__nav"
+                  data-demo="versions"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M4 7h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 17h10" /></svg
+                  >Версии
+                </button>
+                <button
+                  class="demo__nav"
+                  data-demo="mods"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+                    <path d="M12 12l8-4.5" />
+                    <path d="M12 12v9" />
+                    <path d="M12 12L4 7.5" /></svg
+                  >Моды
+                </button>
+                <button
+                  class="demo__nav"
+                  data-demo="servers"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <rect x="3" y="4" width="18" height="6" rx="2" />
+                    <rect x="3" y="14" width="18" height="6" rx="2" />
+                    <path d="M7 7h.01" />
+                    <path d="M7 17h.01" /></svg
+                  >Серверы
+                </button>
+                <button
+                  class="demo__nav"
+                  data-demo="friends"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <circle cx="9" cy="8" r="3.2" />
+                    <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+                    <path d="M16 5.5a3 3 0 010 5.8" />
+                    <path d="M17.5 14.5c2.1.6 3.5 2.3 3.5 4.5" /></svg
+                  >Друзья
+                </button>
+                <button
+                  class="demo__nav"
+                  data-demo="settings"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2v3" />
+                    <path d="M12 19v3" />
+                    <path d="M2 12h3" />
+                    <path d="M19 12h3" />
+                    <path d="M5 5l2 2" />
+                    <path d="M17 17l2 2" />
+                    <path d="M19 5l-2 2" />
+                    <path d="M7 17l-2 2" /></svg
+                  >Настройки
+                </button>
+                <div class="demo__user">
+                  <span class="demo__ava">C</span>
+                  <span class="demo__uname"
+                    >Игрок<small>офлайн-профиль</small></span
+                  >
+                </div>
+              </aside>
+              <div class="demo__main">
+                <section
+                  class="demo__panel is-active"
+                  data-panel="home"
+                  role="tabpanel"
+                >
+                  <p class="demo__eyebrow mono">ТВОЯ СБОРКА</p>
+                  <h3 class="demo__h">Готов к игре</h3>
+                  <div class="demo__ver">
+                    <span class="demo__ver-id mono">1.21.4 · Fabric</span>
+                    <span class="tag tag--ok">установлено</span>
+                  </div>
+                  <div class="demo__playwrap">
+                    <button
+                      class="btn btn--primary btn--lg demo__play"
+                      id="demoPlay"
+                    >
+                      Играть
+                    </button>
+                    <div class="demo__progress" id="demoProgress"><i></i></div>
+                    <p class="demo__status mono" id="demoStatus">
+                      Нажми «Играть» — покажу запуск
+                    </p>
+                  </div>
+                  <div class="demo__stats">
+                    <div><b>1.21.4</b><span>версия</span></div>
+                    <div><b>24</b><span>мода</span></div>
+                    <div><b>Java 21</b><span>авто</span></div>
+                  </div>
+                </section>
+                <section
+                  class="demo__panel"
+                  data-panel="versions"
+                  role="tabpanel"
+                >
+                  <p class="demo__eyebrow mono">УСТАНОВЛЕННЫЕ И ДОСТУПНЫЕ</p>
+                  <h3 class="demo__h">Версии и загрузчики</h3>
+                  <ul class="demo__list" id="demoVers">
+                    <li>
+                      <span class="demo__li-main"
+                        ><b>1.21.4</b
+                        ><small class="mono">Fabric 0.20.1</small></span
+                      ><span class="tag tag--ok">есть</span
+                      ><button class="btn btn--ghost btn--sm" data-play-ver>
+                        Играть
+                      </button>
+                    </li>
+                    <li>
+                      <span class="demo__li-main"
+                        ><b>1.20.1</b><small class="mono">Vanilla</small></span
+                      ><span class="tag tag--ok">есть</span
+                      ><button class="btn btn--ghost btn--sm" data-play-ver>
+                        Играть
+                      </button>
+                    </li>
+                    <li>
+                      <span class="demo__li-main"
+                        ><b>1.16.5</b
+                        ><small class="mono">Quilt 0.31.0</small></span
+                      ><span class="tag tag--beta">нет</span
+                      ><button
+                        class="btn btn--primary btn--sm"
+                        data-install-ver
+                      >
+                        Установить
+                      </button>
+                    </li>
+                  </ul>
+                  <p class="demo__status mono" id="demoVerStatus">
+                    Нажми «Установить» — увидишь загрузку
+                  </p>
+                </section>
+                <section class="demo__panel" data-panel="mods" role="tabpanel">
+                  <p class="demo__eyebrow mono">МОДРИНТ · СОВМЕСТИМОСТЬ</p>
+                  <h3 class="demo__h">Менеджер модов</h3>
+                  <input
+                    class="acc-input demo__search"
+                    id="demoModSearch"
+                    placeholder="Поиск мода…"
+                  />
+                  <ul class="demo__list demo__mods" id="demoMods">
+                    <li data-mod>
+                      <span class="demo__li-main"
+                        ><b>Sodium</b
+                        ><small class="mono">производительность</small></span
+                      ><span class="tag tag--ok">✓</span
+                      ><button
+                        class="switch is-on"
+                        role="switch"
+                        aria-checked="true"
+                        aria-label="Sodium"
+                      ></button>
+                    </li>
+                    <li data-mod>
+                      <span class="demo__li-main"
+                        ><b>Lithium</b
+                        ><small class="mono">оптимизация</small></span
+                      ><span class="tag tag--ok">✓</span
+                      ><button
+                        class="switch is-on"
+                        role="switch"
+                        aria-checked="true"
+                        aria-label="Lithium"
+                      ></button>
+                    </li>
+                    <li data-mod>
+                      <span class="demo__li-main"
+                        ><b>Iris Shaders</b
+                        ><small class="mono">шейдеры</small></span
+                      ><span class="tag tag--ok">✓</span
+                      ><button
+                        class="switch is-on"
+                        role="switch"
+                        aria-checked="true"
+                        aria-label="Iris Shaders"
+                      ></button>
+                    </li>
+                    <li data-mod>
+                      <span class="demo__li-main"
+                        ><b>Mod Menu</b
+                        ><small class="mono">интерфейс</small></span
+                      ><span class="tag tag--ok">✓</span
+                      ><button
+                        class="switch"
+                        role="switch"
+                        aria-checked="false"
+                        aria-label="Mod Menu"
+                      ></button>
+                    </li>
+                  </ul>
+                  <p class="demo__status mono" id="demoModStatus">
+                    Включено 3 из 4
+                  </p>
+                </section>
+                <section
+                  class="demo__panel"
+                  data-panel="servers"
+                  role="tabpanel"
+                >
+                  <p class="demo__eyebrow mono">СОХРАНЁННЫЕ СЕРВЕРЫ</p>
+                  <h3 class="demo__h">Серверы</h3>
+                  <ul class="demo__list" id="demoSrv">
+                    <li>
+                      <span class="demo__li-main"
+                        ><b>play.chestlauncher.ru</b
+                        ><small class="mono">42 / 100 игроков</small></span
+                      ><span class="demo__ping" data-ping>24 ms</span
+                      ><button class="btn btn--ghost btn--sm" data-join>
+                        Войти
+                      </button>
+                    </li>
+                    <li>
+                      <span class="demo__li-main"
+                        ><b>build.chestlauncher.ru</b
+                        ><small class="mono">8 / 40 игроков</small></span
+                      ><span class="demo__ping" data-ping>61 ms</span
+                      ><button class="btn btn--ghost btn--sm" data-join>
+                        Войти
+                      </button>
+                    </li>
+                    <li>
+                      <span class="demo__li-main"
+                        ><b>lobby.chestlauncher.ru</b
+                        ><small class="mono">0 / 200 игроков</small></span
+                      ><span class="demo__ping" data-ping>—</span
+                      ><button class="btn btn--ghost btn--sm" data-join>
+                        Войти
+                      </button>
+                    </li>
+                  </ul>
+                  <button
+                    class="btn btn--ghost btn--sm demo__check"
+                    id="demoPing"
+                  >
+                    Проверить пинг
+                  </button>
+                </section>
+                <section
+                  class="demo__panel"
+                  data-panel="friends"
+                  role="tabpanel"
+                >
+                  <p class="demo__eyebrow mono">СЕРВЕР АККАУНТОВ CHEST</p>
+                  <h3 class="demo__h">Друзья</h3>
+                  <ul class="demo__list demo__friends" id="demoFriends">
+                    <li>
+                      <span class="demo__ava demo__ava--sm">N</span
+                      ><span class="demo__li-main"
+                        ><b>Nick</b><small>в игре · 1.21.4</small></span
+                      ><button class="btn btn--ghost btn--sm" data-chat>
+                        Написать
+                      </button>
+                    </li>
+                    <li>
+                      <span class="demo__ava demo__ava--sm">M</span
+                      ><span class="demo__li-main"
+                        ><b>Mira</b><small>в сети</small></span
+                      ><button class="btn btn--ghost btn--sm" data-chat>
+                        Написать
+                      </button>
+                    </li>
+                    <li>
+                      <span class="demo__ava demo__ava--sm demo__ava--off"
+                        >K</span
+                      ><span class="demo__li-main"
+                        ><b>Kirill</b><small>был 2 ч назад</small></span
+                      ><button class="btn btn--ghost btn--sm" data-chat>
+                        Написать
+                      </button>
+                    </li>
+                  </ul>
+                  <p class="demo__status mono">
+                    Заявки, статусы и чат — в реальном лаунчере
+                  </p>
+                </section>
+                <section
+                  class="demo__panel"
+                  data-panel="settings"
+                  role="tabpanel"
+                >
+                  <p class="demo__eyebrow mono">НАСТРОЙКИ</p>
+                  <h3 class="demo__h">Параметры игры</h3>
+                  <div class="demo__set">
+                    <label class="demo__set-label" for="demoRam"
+                      >Выделение ОЗУ
+                      <b class="mono" id="demoRamVal">4096 МБ</b></label
+                    >
+                    <input
+                      type="range"
+                      id="demoRam"
+                      min="2048"
+                      max="16384"
+                      step="512"
+                      value="4096"
+                    />
+                  </div>
+                  <div class="demo__set demo__set--row">
+                    <span>Закрывать лаунчер после запуска</span>
+                    <button
+                      class="switch is-on"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Закрывать лаунчер"
+                    ></button>
+                  </div>
+                  <div class="demo__set demo__set--row">
+                    <span>Проверять обновления</span>
+                    <button
+                      class="switch is-on"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Проверять обновления"
+                    ></button>
+                  </div>
+                  <div class="demo__set demo__set--row">
+                    <span>Язык интерфейса</span>
+                    <span class="tag tag--ok">Русский</span>
+                  </div>
+                </section>
+              </div>
+            </div>
           </div>
         </div>
-        <form class="pf__edit" id="pfEdit" hidden>
-          <label class="pf__field">Имя<input class="acc-input" id="pfName" maxlength="24" autocomplete="off" /></label>
-          <label class="pf__field">О себе<textarea class="acc-input" id="pfBioInput" maxlength="280" rows="3"></textarea></label>
-          <label class="pf__check"><input type="checkbox" id="pfShowHours" /> Показывать часы в игре</label>
-          <div class="pf__uploads">
-            <label class="pf__upload">Аватар<input type="file" id="pfAvatarFile" accept="image/*" hidden /></label>
-            <label class="pf__upload">Баннер<input type="file" id="pfBannerFile2" accept="image/*" hidden /></label>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="sec-head reveal">
+            <p class="section-label mono">01 · Возможности</p>
+            <h2>Что умеет <em>Chest Launcher</em></h2>
+            <p class="sec-sub">
+              Меньше ручной настройки. Больше времени в игре.
+            </p>
           </div>
-          <div class="pf__edit-actions">
-            <button class="btn btn--primary" type="submit">Сохранить</button>
-            <button class="btn btn--ghost" type="button" id="pfCancel">Отмена</button>
+
+          <div class="bento">
+            <article class="b-card wide reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>01</span></div>
+              <h3>От версии к своей сборке</h3>
+              <p>
+                Скачивание игровых версий с официальных манифестов Mojang,
+                автоматическая загрузка библиотек, ресурсов и нативных файлов.
+                Установленные версии можно переименовывать и удалять, а сборки —
+                держать в отдельных профилях.
+              </p>
+              <ul class="b-list">
+                <li>Авто-загрузка файлов игры</li>
+                <li>Управление версиями</li>
+                <li>Отдельные профили-сборки</li>
+              </ul>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>02</span></div>
+              <h3>Загрузчики</h3>
+              <p>
+                Vanilla, Fabric и Quilt устанавливаются напрямую. Forge и
+                NeoForge — через официальный установщик (статус бета,
+                проверяется).
+              </p>
+              <div class="tags">
+                <span class="tag tag--ok">Vanilla</span>
+                <span class="tag tag--ok">Fabric</span>
+                <span class="tag tag--ok">Quilt</span>
+                <span class="tag tag--beta">Forge · бета</span>
+                <span class="tag tag--beta">NeoForge · бета</span>
+              </div>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>03</span></div>
+              <h3>Моды, которые работают вместе</h3>
+              <p>
+                Поиск по каталогу Modrinth, установка с проверкой совместимости,
+                автоматические зависимости, отключение и удаление без потери
+                файлов.
+              </p>
+              <ul class="b-list">
+                <li>Проверка версии MC и загрузчика</li>
+                <li>Авто-зависимости и защита от дублей</li>
+                <li>Статусы: совместим / нет / неизвестно</li>
+              </ul>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>04</span></div>
+              <h3>Автоматическая Java</h3>
+              <p>
+                Лаунчер определяет нужную версию Java для выбранной игры и сам
+                скачивает её (Adoptium Temurin JRE), если подходящая не найдена.
+              </p>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>05</span></div>
+              <h3>Аккаунты</h3>
+              <p>
+                Вход через Microsoft и офлайн-профиль с устойчивым UUID. На
+                сайте — регистрация и авторизация с единым сервером аккаунтов
+                Chest.
+              </p>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>06</span></div>
+              <h3>Друзья</h3>
+              <p>
+                Поиск игроков, заявки в друзья, список друзей, статусы в игре,
+                приглашения и чат в реальном времени через сервер Chest.
+              </p>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>07</span></div>
+              <h3>Серверы</h3>
+              <p>
+                Сохранённые серверы в <span class="mono">servers.dat</span>,
+                пинг статуса, версия и количество игроков, подключение в один
+                клик.
+              </p>
+            </article>
+
+            <article class="b-card wide reveal">
+              <div class="b-card__ic" aria-hidden="true"><span>08</span></div>
+              <h3>Консоль и диагностика</h3>
+              <p>
+                Живые логи запуска, разбор crash-report и latest.log: лаунчер
+                определяет категорию сбоя — библиотеки, Java, LWJGL, моды или
+                отсутствующие файлы — и подсказывает решение.
+              </p>
+              <ul class="b-list">
+                <li>Просмотр логов и статуса запуска</li>
+                <li>Диагностика причин вылета</li>
+                <li>Подсказки по исправлению</li>
+              </ul>
+            </article>
           </div>
-          <div class="acc-error" id="accProfileError"></div>
-        </form>
-        <div class="pf__friends">
-          <h4 class="acc-h">Друзья</h4>
-          <div class="acc-friends" id="accFriends"></div>
-          <h4 class="acc-h">Найти друга</h4>
-          <div class="acc-search">
-            <input class="acc-input" id="accSearchInput" placeholder="Имя пользователя" />
-            <button class="btn btn--primary" id="accSearchBtn" type="button">Найти</button>
+        </div>
+      </section>
+
+      <section id="why" class="section section--alt">
+        <div class="container">
+          <div class="sec-head reveal">
+            <p class="section-label mono">02 · Почему Chest</p>
+            <h2>Настроить один раз.<br />Играть по-своему.</h2>
+            <p class="sec-sub">
+              Отдельные профили для разных миров, понятные настройки для каждого
+              запуска.
+            </p>
           </div>
-          <div class="acc-friends" id="accFound"></div>
+          <div class="why">
+            <div class="why__item reveal">
+              <span class="why__num mono">01</span>
+              <h3>Управление версиями</h3>
+              <p>
+                Любая версия и загрузчик в пару кликов, без ручной правки
+                файлов.
+              </p>
+            </div>
+            <div class="why__item reveal">
+              <span class="why__num mono">02</span>
+              <h3>Автоматизация</h3>
+              <p>Игра, библиотеки, ресурсы и Java устанавливаются сами.</p>
+            </div>
+            <div class="why__item reveal">
+              <span class="why__num mono">03</span>
+              <h3>Современный интерфейс</h3>
+              <p>Тёмная тема, понятные статусы и живые логи.</p>
+            </div>
+            <div class="why__item reveal">
+              <span class="why__num mono">04</span>
+              <h3>Модификации</h3>
+              <p>Моды с проверкой совместимости и зависимостей.</p>
+            </div>
+            <div class="why__item reveal">
+              <span class="why__num mono">05</span>
+              <h3>Профиль игрока</h3>
+              <p>Аккаунт, друзья и приглашения в одном месте.</p>
+            </div>
+            <div class="why__item reveal">
+              <span class="why__num mono">06</span>
+              <h3>Диагностика</h3>
+              <p>Понятная причина вылета вместо «игра не запускается».</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="container">
+          <div class="sec-head reveal">
+            <p class="section-label mono">03 · Галерея</p>
+            <h2>Внутри <em>Chest Launcher</em></h2>
+            <p class="sec-sub">Скриншоты реального интерфейса программы.</p>
+          </div>
+          <div class="gallery">
+            <button
+              class="shot reveal"
+              data-img="img/shot-home.jpg"
+              data-cap="Главное окно"
+            >
+              <img
+                src="img/shot-home.jpg"
+                alt="Главное окно"
+                loading="lazy"
+              /><span>Главная</span>
+            </button>
+            <button
+              class="shot reveal"
+              data-img="img/shot-versions.jpg"
+              data-cap="Выбор версии Minecraft"
+            >
+              <img
+                src="img/shot-versions.jpg"
+                alt="Выбор версии"
+                loading="lazy"
+              /><span>Версии</span>
+            </button>
+            <button
+              class="shot reveal"
+              data-img="img/shot-mods.jpg"
+              data-cap="Менеджер модов"
+            >
+              <img
+                src="img/shot-mods.jpg"
+                alt="Менеджер модов"
+                loading="lazy"
+              /><span>Моды</span>
+            </button>
+            <button
+              class="shot reveal"
+              data-img="img/shot-servers.jpg"
+              data-cap="Серверы"
+            >
+              <img
+                src="img/shot-servers.jpg"
+                alt="Серверы"
+                loading="lazy"
+              /><span>Серверы</span>
+            </button>
+            <button
+              class="shot reveal"
+              data-img="img/shot-friends.jpg"
+              data-cap="Друзья"
+            >
+              <img
+                src="img/shot-friends.jpg"
+                alt="Друзья"
+                loading="lazy"
+              /><span>Друзья</span>
+            </button>
+            <button
+              class="shot reveal"
+              data-img="img/shot-settings.jpg"
+              data-cap="Настройки"
+            >
+              <img
+                src="img/shot-settings.jpg"
+                alt="Настройки"
+                loading="lazy"
+              /><span>Настройки</span>
+            </button>
+            <button
+              class="shot reveal"
+              data-img="img/shot-console.jpg"
+              data-cap="Консоль и логи запуска"
+            >
+              <img
+                src="img/shot-console.jpg"
+                alt="Консоль"
+                loading="lazy"
+              /><span>Консоль</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stats" class="section section--stats">
+        <div class="container">
+          <div class="stats-head reveal">
+            <p class="section-label mono">04 · Текущий релиз</p>
+            <h2>Готов к запуску</h2>
+            <p class="sec-sub">
+              Portable-версия для Windows. Без отдельного установщика.
+            </p>
+          </div>
+          <div class="project-stats">
+            <div class="project-stat">
+              <b>1.0.0</b><span>Версия Chest</span>
+            </div>
+            <div class="project-stat">
+              <b>75,4 МБ</b><span>Размер файла</span>
+            </div>
+            <div class="project-stat"><b>x64</b><span>Архитектура</span></div>
+            <div class="project-stat"><b>10 / 11</b><span>Windows</span></div>
+          </div>
+        </div>
+      </section>
+      <section id="download" class="section section--cta">
+        <div class="container">
+          <div class="dl reveal">
+            <div class="dl__head">
+              <p class="section-label mono">05 · Скачать</p>
+              <h2>Следующая остановка —<br /><em>твой мир.</em></h2>
+              <p class="sec-sub">Chest Launcher 1.0.0 · Windows 10/11 x64</p>
+            </div>
+            <a
+              class="btn btn--primary btn--lg btn--download"
+              href="download/ChestLauncher.exe"
+              download
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12" />
+                <path d="M7 12l5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span>Скачать для Windows</span>
+            </a>
+            <div class="dl__grid">
+              <div class="dl__col">
+                <h3>Системные требования</h3>
+                <ul class="b-list">
+                  <li>Windows 10 или 11 (x64)</li>
+                  <li>4 ГБ ОЗУ и больше</li>
+                  <li>Java 8 / 17 / 21 — скачивается автоматически</li>
+                  <li>Интернет для первой установки</li>
+                </ul>
+              </div>
+              <div class="dl__col">
+                <h3>Установка</h3>
+                <ol class="steps">
+                  <li>Скачай <span class="mono">ChestLauncher.exe</span></li>
+                  <li>Запусти файл — программа не требует установки</li>
+                  <li>Выбери версию и загрузчик, нажми «Играть»</li>
+                </ol>
+              </div>
+            </div>
+            <p class="dl__note mono">ChestLauncher.exe · 79 323 215 байт</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section section--alt">
+        <div class="container">
+          <div class="sec-head reveal">
+            <p class="section-label mono">06 · FAQ</p>
+            <h2>Перед первым<br />запуском</h2>
+          </div>
+          <div class="faq">
+            <details class="faq__item reveal">
+              <summary>Что такое Chest Launcher?</summary>
+              <p>
+                Это лаунчер Minecraft Java для Windows: устанавливает игру и
+                загрузчики, управляет модами, профилями, аккаунтом и друзьями,
+                показывает логи и диагностику сбоев.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Какие версии Minecraft поддерживаются?</summary>
+              <p>
+                Любые версии из официального манифеста Mojang, включая 1.16.5 и
+                новее. Для старых версий автоматически подбирается подходящая
+                Java.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Можно ли установить Forge и Fabric?</summary>
+              <p>
+                Fabric и Quilt устанавливаются напрямую и поддерживаются
+                полностью. Forge и NeoForge устанавливаются через официальный
+                установщик и находятся в статусе беты.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Как устанавливать моды?</summary>
+              <p>
+                Открой раздел «Моды», найди мод, нажми «Установить». Лаунчер
+                проверит совместимость с версией и загрузчиком, установит
+                обязательные зависимости и покажет проблемные моды в разделе
+                совместимости.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Нужна ли Java?</summary>
+              <p>
+                Нет, если подходящая версия не найдена — лаунчер сам скачает
+                Temurin JRE. Можно также указать свой путь к Java в настройках.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Где хранятся игровые файлы?</summary>
+              <p>
+                По умолчанию в
+                <span class="mono">%APPDATA%\.chestlauncher</span>.
+                Сборки-профили лежат в папке
+                <span class="mono">instances</span>.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Что делать, если игра не запускается?</summary>
+              <p>
+                Открой «Консоль» и нажми «Диагностика»: лаунчер определит
+                категорию проблемы (библиотеки, Java, LWJGL, моды или файлы
+                игры) и подскажет решение. Часто помогает переустановка версии.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Как скачать лаунчер?</summary>
+              <p>
+                Нажми «Скачать для Windows» в разделе «Скачать» — файл
+                <span class="mono">ChestLauncher.exe</span> скачается напрямую с
+                сайта.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <a href="#top">Chest Launcher <span aria-hidden="true">↗</span></a>
+          <p>Minecraft начинается здесь.</p>
+          <small
+            >© <span id="year"></span> Chest Launcher.<br />Неофициальный
+            фан-проект, не связан с Mojang или Microsoft.</small
+          >
+        </div>
+        <div class="footer__links">
+          <a href="#top">Наверх</a><a href="#features">Возможности</a
+          ><a href="#download">Скачать</a><a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Просмотр скриншота"
+      aria-hidden="true"
+    >
+      <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">
+        ×
+      </button>
+      <figure class="lightbox__fig">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption class="mono" id="lightboxCap"></figcaption>
+      </figure>
+    </div>
+
+    <script>
+      window.CHEST_API_URL = "https://chest-accounts.onrender.com";
+    </script>
+
+    <div class="acc-overlay" id="accOverlay" aria-hidden="true">
+      <div
+        class="acc-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Аккаунт"
+      >
+        <button class="acc-close" id="accClose" aria-label="Закрыть">×</button>
+
+        <div class="acc-auth" id="accAuth">
+          <p class="section-label">Chest ID</p>
+          <h2 class="acc-heading">Твой профиль игрока</h2>
+          <p class="acc-description">Один аккаунт для сайта и лаунчера</p>
+          <div class="acc-tabs">
+            <button class="acc-tab is-active" data-mode="login">Вход</button>
+            <button class="acc-tab" data-mode="register">Регистрация</button>
+          </div>
+          <form class="acc-form" id="accForm" autocomplete="on">
+            <label class="acc-field"
+              >Имя пользователя<input
+                class="acc-input"
+                name="username"
+                autocomplete="username"
+                required
+            /></label>
+            <label class="acc-field acc-reg-only"
+              >Email<input
+                class="acc-input"
+                name="email"
+                type="email"
+                autocomplete="email"
+            /></label>
+            <label class="acc-field acc-reg-only"
+              >Отображаемое имя<input
+                class="acc-input"
+                name="displayName"
+                autocomplete="nickname"
+            /></label>
+            <label class="acc-field"
+              >Пароль<input
+                class="acc-input"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+            /></label>
+            <label class="acc-field acc-reg-only"
+              >Повторите пароль<input
+                class="acc-input"
+                name="password2"
+                type="password"
+                autocomplete="new-password"
+            /></label>
+            <div class="acc-error" id="accError"></div>
+            <button
+              class="btn btn--primary acc-submit"
+              type="submit"
+              id="accSubmit"
+            >
+              Войти
+            </button>
+          </form>
+          <p class="acc-note mono">
+            Единый сервер аккаунтов Chest: сайт и лаунчер.
+          </p>
+        </div>
+
+        <div class="acc-profile" id="accProfile" hidden>
+          <div class="pf">
+            <div class="pf__banner" id="pfBanner">
+              <img id="pfBannerImg" alt="" hidden />
+              <label class="pf__upload pf__upload--banner"
+                >Сменить баннер<input
+                  type="file"
+                  id="pfBannerFile"
+                  accept="image/*"
+                  hidden
+              /></label>
+            </div>
+            <div class="pf__body">
+              <div class="pf__avatar" id="pfAvatar">
+                <img id="pfAvatarImg" alt="" hidden /><span id="pfAvatarLetter"
+                  >?</span
+                >
+              </div>
+              <div class="pf__head">
+                <div class="pf__id">
+                  <h3 id="accName">—</h3>
+                  <p class="mono pf__uname" id="accMeta"></p>
+                </div>
+                <div class="pf__actions">
+                  <button class="btn btn--ghost" id="pfEditBtn" type="button">
+                    Редактировать
+                  </button>
+                  <button
+                    class="btn btn--ghost acc-logout"
+                    id="accLogout"
+                    type="button"
+                  >
+                    Выйти
+                  </button>
+                </div>
+              </div>
+              <p class="pf__bio" id="pfBio"></p>
+              <div class="pf__stats">
+                <div class="pf__stat">
+                  <b id="pfDays">0</b><span>дней с нами</span>
+                </div>
+                <div class="pf__stat">
+                  <b id="pfHours">0</b><span>часов в игре</span>
+                </div>
+                <div class="pf__stat">
+                  <b id="accFriendsCount">0</b><span>друзей</span>
+                </div>
+              </div>
+            </div>
+            <form class="pf__edit" id="pfEdit" hidden>
+              <label class="pf__field"
+                >Имя<input
+                  class="acc-input"
+                  id="pfName"
+                  maxlength="24"
+                  autocomplete="off"
+              /></label>
+              <label class="pf__field"
+                >О себе<textarea
+                  class="acc-input"
+                  id="pfBioInput"
+                  maxlength="280"
+                  rows="3"
+                ></textarea>
+              </label>
+              <label class="pf__check"
+                ><input type="checkbox" id="pfShowHours" /> Показывать часы в
+                игре</label
+              >
+              <div class="pf__uploads">
+                <label class="pf__upload"
+                  >Аватар<input
+                    type="file"
+                    id="pfAvatarFile"
+                    accept="image/*"
+                    hidden
+                /></label>
+                <label class="pf__upload"
+                  >Баннер<input
+                    type="file"
+                    id="pfBannerFile2"
+                    accept="image/*"
+                    hidden
+                /></label>
+              </div>
+              <div class="pf__edit-actions">
+                <button class="btn btn--primary" type="submit">
+                  Сохранить
+                </button>
+                <button class="btn btn--ghost" type="button" id="pfCancel">
+                  Отмена
+                </button>
+              </div>
+              <div class="acc-error" id="accProfileError"></div>
+            </form>
+            <div class="pf__friends">
+              <h4 class="acc-h">Друзья</h4>
+              <div class="acc-friends" id="accFriends"></div>
+              <h4 class="acc-h">Найти друга</h4>
+              <div class="acc-search">
+                <input
+                  class="acc-input"
+                  id="accSearchInput"
+                  placeholder="Имя пользователя"
+                />
+                <button
+                  class="btn btn--primary"
+                  id="accSearchBtn"
+                  type="button"
+                >
+                  Найти
+                </button>
+              </div>
+              <div class="acc-friends" id="accFound"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
