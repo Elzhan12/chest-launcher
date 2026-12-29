@@ -275,6 +275,7 @@ async function loadProfile() {
     accProfile.hidden = false;
     pfPending = { avatar: null, banner: null };
     applyProfile(m);
+    loadBadge();
     renderFriends();
     renderFound([]);
   } catch (err) {
@@ -282,6 +283,39 @@ async function loadProfile() {
     showAuth();
   }
 }
+
+async function loadBadge() {
+  const status = $("#badgeStatus");
+  try {
+    const r = await apiCall("GET", "/api/badges/me");
+    $("#badgeUuid").value = r.badge?.mcUuid || "";
+    $("#badgeEnabled").checked = r.badge?.enabled ?? true;
+    status.textContent = "";
+  } catch (_) {
+    status.textContent = "Сервис бейджей пока недоступен.";
+  }
+}
+
+$("#badgeForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = $("#badgeStatus");
+  const uuid = $("#badgeUuid").value.trim().replace(/-/g, "").toLowerCase();
+  if (!/^[0-9a-f]{32}$/.test(uuid)) {
+    status.textContent = "Введите корректный UUID Minecraft.";
+    return;
+  }
+  const button = e.currentTarget.querySelector("button");
+  button.disabled = true;
+  try {
+    await apiCall("POST", "/api/badges/bind", { mcUuid: uuid });
+    await apiCall("PATCH", "/api/badges/toggle", { enabled: $("#badgeEnabled").checked });
+    status.textContent = "Бейдж сохранён.";
+  } catch (err) {
+    status.textContent = "Не удалось сохранить бейдж: " + err.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 
 function resizeImage(file, max, quality) {
   return new Promise((resolve, reject) => {

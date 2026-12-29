@@ -1112,7 +1112,17 @@
               </div>
               <div class="acc-error" id="accProfileError"></div>
             </form>
-            <div class="pf__friends">
+              <form class="pf__edit" id="badgeForm">
+                <h4 class="acc-h">Бейдж Chest</h4>
+                <label class="pf__field">UUID Minecraft
+                  <input class="acc-input" id="badgeUuid" placeholder="UUID из chest-badge-uuid.txt" required />
+                </label>
+                <p class="muted">После входа в мир с модом Chest Badge UUID появится в папке config вашего профиля.</p>
+                <label class="pf__check"><input type="checkbox" id="badgeEnabled" checked /> Показывать бейдж</label>
+                <button class="btn btn--primary" type="submit">Сохранить бейдж</button>
+                <div class="acc-error" id="badgeStatus" role="status"></div>
+              </form>
+              <div class="pf__friends">
               <h4 class="acc-h">Друзья</h4>
               <div class="acc-friends" id="accFriends"></div>
               <h4 class="acc-h">Найти друга</h4>
